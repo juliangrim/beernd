@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peuk rookn, Poesn en Poepn</title>
+<meta name="claude:search" content="Een grappige oefenplanner voor de midwinterhoorn bij een Sinterklaasgedicht. Eerst vul je koffie, koekjes en peukn in en zie je je oefentijd, daarna blaas je met een grote fotoknop terwijl de klok aftelt en een doorzettingsmeter vol loopt. Als de tijd op is komt er bruine regen, de derde P.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1714);--ink:light-dark(#14201b,#eef3f0);--soft:light-dark(#5b6762,#a9b6b0);--line:light-dark(#e3e8e5,#24322c);--card:light-dark(#f3f6f4,#16221d);--pine:#0f3b2e;--red:#d1202f;--wood:#5e3615;--zand:#f3d9b8;--poep:#3d230d;--geel:#ffd86b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto}
+
+.kop{display:flex;align-items:center;gap:14px}
+.kop h2:focus{outline:none}
+.kop i{display:grid;place-items:center;flex:none;width:clamp(52px,14vw,64px);height:clamp(52px,14vw,64px);border-radius:50%;font-style:normal;font-weight:900;font-size:clamp(28px,8vw,36px);background:var(--pine);color:#fff}
+#poesn .kop i{background:var(--zand);color:var(--wood)}
+#poepn .kop i{background:#e6d3bf;color:var(--poep)}
+.kop h2{font-size:clamp(30px,8vw,40px)}
+.intro{margin:12px 0 20px;font-size:17px;opacity:.9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<style>
+#voortgang{position:sticky;top:0;z-index:6;background:var(--pine);color:#fff;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#voortgang ol{max-width:560px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+#voortgang ol::before{content:"";position:absolute;left:16.6%;right:16.6%;top:15px;height:3px;background:rgba(255,255,255,.25)}
+#voortgang li{position:relative;display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:600;color:#a9c7bb}
+#voortgang li i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#28574a;color:#cfe3da;font-style:normal;font-weight:900;font-size:16px;transition:.25s}
+#voortgang li.klaar i{background:#cfe3da;color:var(--pine)}
+#voortgang li.nu{color:#fff}
+#voortgang li.nu i{background:#fff;color:var(--pine);transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.scherm{min-height:calc(100dvh - 66px);padding:28px 16px 48px;animation:in .35s ease-out}
+.scherm[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+.verder{width:100%;min-height:58px;font-size:19px;font-weight:800}
+.uitleg{margin:10px 0 0;font-size:14px;text-align:center;opacity:.75}
+</style>
+<nav id="voortgang" aria-label="Voortgang">
+  <ol>
+    <li><i>1</i>Peuk rookn</li>
+    <li><i>2</i>Poesn</li>
+    <li><i>3</i>Poepn</li>
+  </ol>
+</nav>
+
+<style>
+.hero{background:var(--pine);color:#fff;margin:-28px -16px 28px;padding:20px 16px 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,32vw,170px);gap:8px;align-items:end}
+.hero .tx{padding-bottom:22px}
+.hero h1{font-size:clamp(30px,8vw,44px)}
+.hero h1 span{color:#ffb3b9}
+.hero p{margin:12px 0 0;color:#cfe3da}
+.hero img{display:block;width:100%;height:auto}
+.inv{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{display:block;font-size:18px}
+.row small{color:var(--soft);font-size:14px}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:48px;padding:0;background:var(--card);color:var(--ink);font-size:24px;line-height:1}
+.step output{width:40px;text-align:center;font-size:26px;font-weight:800}
+.nee{margin:0;padding:12px 16px;background:var(--red);color:#fff;font-weight:600}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-6px) rotate(-1deg)}40%,80%{transform:translateX(6px) rotate(1deg)}}
+.res{margin-top:16px;background:var(--card);border-radius:18px;padding:20px 16px;text-align:center}
+.res .lbl{font-size:14px;font-weight:600;color:var(--soft)}
+#tijd{font-size:clamp(48px,15vw,80px);font-weight:900;line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tijd.krap{color:var(--red)}
+#verw{margin:0;font-weight:600}
+#start{margin-top:16px;background:var(--pine);color:#fff}
+</style>
+<section class="scherm" data-stap="1" id="peuk">
+  <div class="hero">
+    <div class="wrap">
+      <div class="tx">
+        <h1>Peuk rookn, Poesn <span>en Poepn</span></h1>
+        <p>Oefenplanner voor de midwinterhoorn. Zodat de derde P de tweede niet meer in de weg zit.</p>
+      </div>
+      <img src="img/geheel.webp" alt="BJ met zijn midwinterhoorn" width="359" height="587">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kop"><i aria-hidden="true">1</i><h2 tabindex="-1"><span class="sr">Stap 1: </span>Peuk rookn</h2></div>
+    <p class="intro">Vul in wat je het afgelopen uur hebt gehad. Dan zie je hoeveel tijd je hebt om te oefenen voordat je moet poepen.</p>
+    <div class="inv" aria-label="Invoer">
+      <div class="row">
+        <div><b>Bakn koffie</b></div>
+        <div class="step"><button data-f="k" data-d="-1" aria-label="Minder koffie">−</button><output id="k">0</output><button data-f="k" data-d="1" aria-label="Meer koffie">+</button></div>
+      </div>
+      <div class="row" id="r-c">
+        <div><b>Koekjes</b></div>
+        <div class="step"><button data-f="c" data-d="-1" aria-label="Minder koekjes">−</button><output id="c">0</output><button data-f="c" data-d="1" aria-label="Meer koekjes">+</button></div>
+      </div>
+      <p class="nee" id="nee" hidden>Nee. Bij elk kopje koffie een koekje.</p>
+      <div class="row">
+        <div><b>Peukn</b><small>In de schuur.</small></div>
+        <div class="step"><button data-f="p" data-d="-1" aria-label="Minder peukn">−</button><output id="p">0</output><button data-f="p" data-d="1" aria-label="Meer peukn">+</button></div>
+      </div>
+    </div>
+    <div class="res" aria-live="polite">
+      <div class="lbl">Je oefentijd</div>
+      <div id="tijd"></div>
+      <p id="verw"></p>
+    </div>
+    <button id="start" class="verder">Start oefensessie →</button>
+    <p class="uitleg">De klok gaat lopen. Oefen zolang het nog kan.</p>
+  </div>
+</section>
+
+<style>
+.scherm[data-stap="2"]{background:var(--wood);color:#fff}
+.klok{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(0,0,0,.22);border-radius:18px;padding:12px 14px;margin-bottom:22px}
+.klok small{display:block;font-size:13px;font-weight:600;color:var(--zand)}
+#s-tijd{font-size:clamp(26px,8vw,34px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
+#s-tijd.krap{color:#ffb3b9}
+#kan{flex:none;background:var(--red);color:#fff}
+#poesn .kop i{background:var(--zand);color:var(--wood)}
+#blaas{display:grid;grid-template-columns:clamp(96px,28vw,130px) minmax(0,1fr);align-items:end;gap:14px;width:100%;padding:14px 18px 0;background:var(--zand);color:var(--wood);text-align:left;border-radius:22px;overflow:hidden}
+#blaas img{display:block;width:100%;height:auto}
+#blaas span{align-self:center;font-size:clamp(24px,7vw,32px);font-weight:900;line-height:1.05;padding-bottom:14px}
+#blaas:active{transform:scale(.98)}
+.meter{margin-top:16px}
+.meter .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--zand)}
+.meter .bak{height:14px;margin-top:6px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+#vul{height:100%;width:0;border-radius:99px;background:var(--geel);transition:width .4s}
+#ander{width:100%;margin-top:22px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+</style>
+<section class="scherm" data-stap="2" id="poesn" hidden>
+  <div class="wrap">
+    <div class="klok" aria-live="off">
+      <div><small>Oefentijd over</small><div id="s-tijd">0:00</div></div>
+      <button id="kan">Ik hou het niet meer</button>
+    </div>
+    <div class="kop"><i aria-hidden="true">2</i><h2 tabindex="-1"><span class="sr">Stap 2: </span>Poesn</h2></div>
+    <p class="intro">Druk op de knop om te blazen. Elke poging vult de doorzettingsmeter. Is hij vol, dan komt er een toon uit.</p>
+    <button id="blaas"><img src="img/hoofd.webp" alt="" width="404" height="584"><span>Probeer te poesn</span></button>
+    <div class="meter">
+      <div class="lbl"><span>Doorzettingsmeter</span><span id="pog">0 pogingen</span></div>
+      <div class="bak"><div id="vul"></div></div>
+    </div>
+    <button id="ander" aria-haspopup="dialog">Laat een ander blazen</button>
+  </div>
+</section>
+
+
+<style>
+#sheet{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.paneel{width:100%;max-width:560px;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));animation:op .3s ease-out}
+@keyframes op{from{transform:translateY(100%)}}
+.paneel .pk{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.paneel h3{font-size:24px}
+#sluit{width:44px;min-height:44px;padding:0;background:var(--card);color:var(--ink);font-size:26px;line-height:1}
+.namen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.namen button{background:var(--card);color:var(--ink);padding:0 8px}
+.eigen{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.eigen input{min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);color:var(--ink);font-size:16px}
+.eigen button{background:var(--pine);color:#fff}
+</style>
+<div id="sheet" hidden>
+  <div class="paneel" role="dialog" aria-modal="true" aria-labelledby="sheet-kop">
+    <div class="pk"><h3 id="sheet-kop">Wie gaat er blazen?</h3><button id="sluit" aria-label="Sluiten">×</button></div>
+    <div class="namen" id="namen"></div>
+    <form class="eigen" id="eigen">
+      <input id="naam" placeholder="Of vul je eigen naam in" autocomplete="off" aria-label="Eigen naam">
+      <button>Blaas</button>
+    </form>
+  </div>
+</div>
+
+<style>
+#pop{position:fixed;inset:0;z-index:9;background:var(--pine);display:grid;place-content:center;justify-items:center;padding:24px;text-align:center;cursor:pointer;color:#fff}
+#pop.feest{background:var(--geel);color:var(--pine)}
+#pop[hidden],#pop [hidden]{display:none}
+#pop.weg{animation:fade .3s forwards}
+#pop-wie{font-size:clamp(28px,8vw,40px);font-weight:900;color:var(--geel);margin-bottom:12px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+#pop-tx{font-size:clamp(34px,10vw,64px);font-weight:900;line-height:1.05;margin:0 0 28px;max-width:13ch;animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+#pop.feest #pop-tx{font-size:clamp(56px,18vw,110px)}
+.vis{position:relative}
+#pop-hoofd img{display:block;width:clamp(150px,44vw,220px);height:auto;transform-origin:50% 100%;animation:bol .7s ease-in-out .1s 2}
+#pop.feest #pop-hoofd img{animation:juich .5s ease-in-out .1s 4}
+#pop-hoofd img.loop{animation:bol .7s ease-in-out infinite}
+#pop.feest #pop-hoofd img.loop{animation:juich .5s ease-in-out infinite}
+#pop-hoorn svg{display:block;width:min(360px,84vw);height:auto;overflow:visible;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.puff{position:absolute;left:62%;top:82%}
+.puff i{position:absolute;width:26px;height:26px;border-radius:50%;background:#e8efe9;opacity:0}
+.puff i:nth-child(2){left:10px;top:-18px;width:18px;height:18px}.puff i:nth-child(3){left:8px;top:16px;width:16px;height:16px}
+.puff.go i{animation:puff 1.1s ease-out forwards}
+.puff.go i:nth-child(2){animation-delay:.12s}.puff.go i:nth-child(3){animation-delay:.24s}
+#pop-hoorn .puff{left:88%;top:45%}
+.golf{position:absolute;left:66%;top:66%}
+.golf i{position:absolute;width:26px;height:70px;border:6px solid var(--pine);border-color:transparent var(--pine) transparent transparent;border-radius:50%;opacity:0}
+.golf i:nth-child(2){left:16px;top:-12px;height:94px}.golf i:nth-child(3){left:32px;top:-24px;height:118px}
+.golf.go i{animation:wave 1.4s ease-out infinite}
+.golf.go i:nth-child(2){animation-delay:.2s}.golf.go i:nth-child(3){animation-delay:.4s}
+.waves path{fill:none;stroke:var(--geel);stroke-width:6;stroke-linecap:round;opacity:0}
+.waves.go path{animation:wave 1.6s ease-out infinite}
+.waves.go path:nth-child(2){animation-delay:.25s}.waves.go path:nth-child(3){animation-delay:.5s}
+@keyframes puff{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:translate(40px,-10px) scale(1.6)}}
+@keyframes wave{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(26px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{transform:none}}
+@keyframes bol{30%{transform:scale(1.08,1.02) rotate(-3deg)}60%{transform:scale(.97,1.04) rotate(2deg)}}
+@keyframes juich{50%{transform:translateY(-18px) rotate(4deg)}}
+@keyframes fade{to{opacity:0}}
+</style>
+<div id="pop" hidden>
+  <div id="pop-wie"></div>
+  <p id="pop-tx"></p>
+  <div class="vis" id="pop-hoofd">
+    <img src="img/hoofd.webp" alt="" width="404" height="584">
+    <div class="puff"><i></i><i></i><i></i></div>
+    <div class="golf"><i></i><i></i><i></i></div>
+  </div>
+  <div class="vis" id="pop-hoorn">
+    <svg viewBox="0 0 420 120" aria-hidden="true">
+      <defs><linearGradient id="hout" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d2a8"/><stop offset=".55" stop-color="#cfae7c"/><stop offset="1" stop-color="#a5824f"/></linearGradient></defs>
+      <path d="M14 58 Q150 50 330 22 L344 104 Q160 74 14 66 Z" fill="url(#hout)"/>
+      <ellipse cx="337" cy="63" rx="14" ry="42" fill="#a5824f"/>
+      <ellipse cx="339" cy="63" rx="9" ry="34" fill="#3b2a14"/>
+      <rect x="4" y="55" width="14" height="14" rx="4" fill="#3b2a14"/>
+      <g class="waves"><path d="M362 40 Q378 63 362 86"/><path d="M378 30 Q400 63 378 96"/><path d="M394 20 Q422 63 394 106"/></g>
+    </svg>
+    <div class="puff"><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<style>
+#ramp{position:fixed;inset:0;z-index:10;background:rgba(30,16,6,.72);backdrop-filter:blur(2px)}
+#ramp[hidden]{display:none}
+#regen{position:absolute;inset:0;width:100%;height:100%}
+#ramp .tx{position:absolute;left:0;right:0;top:12vh;text-align:center;color:#fff;padding:0 16px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#ramp h2{font-size:clamp(32px,9.5vw,60px);max-width:14ch;margin:0 auto 24px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+#mol{display:block;width:120px;height:auto;margin:0 auto 16px;transform:translateY(20px);opacity:0;transition:.4s}
+#mol.in{transform:none;opacity:1}
+#weg{background:#fff;color:var(--poep)}
+</style>
+<div id="ramp" hidden>
+  <canvas id="regen"></canvas>
+  <div class="tx">
+    <h2 id="ramp-kop"></h2>
+    <img id="mol" src="img/mol.webp" alt="De mol" width="151" height="175">
+    <button id="weg">Opruimen</button>
+  </div>
+</div>
+
+<script>
+{
+// ===== Geluiden en teksten: hier pas je alles aan =====
+// geluid: pad naar een mp3 in de map geluid/. Leeg of ontbrekend = nepgeluid.
+// tekst: leeg = alleen de animatie, zonder tekst.
+
+// Een lijst met geluiden ['a.mp3','b.mp3'] = elke keer een willekeurige.
+
+// Mislukte pogingen van BJ, op volgorde
+const POGINGEN = [
+  { geluid: 'geluid/bj_op_midwinterhoorn_fail.mp3', tekst: '' },
+  { geluid: 'geluid/blaas_fail_1.mp3', tekst: '' },
+  { geluid: 'geluid/blaas_fail_2.mp3', tekst: '' }
+];
+
+// Doorzetten loont: de eerste toon komt na 5 tot 8 pogingen, daarna elke 4 tot 7. Teksten wisselen elkaar af.
+const SUCCES = { geluid: 'geluid/herman_finkers_liedje.mp3', teksten: ['Machtig mooi', 'Onmeunig mooi'] };
+
+// Easter eggs: na 9 tot 13 pogingen, daarna elke 8 tot 13. Daarna begint de bruine regen (einde sessie)
+const EGG = [
+  { geluid: 'geluid/poep_fx_1.mp3', tekst: 'Geen toon. Wel in je broek gepoept.' },
+  { geluid: 'geluid/poep_fx_1.mp3', tekst: 'Te veel kracht gezet.' }
+];
+
+// Geluid bij de bruine regen, elke keer de volgende
+const REGEN_GELUID = ['geluid/poep_fx_2.mp3', 'geluid/poep_fx_3.mp3', 'geluid/poep_fx_4.mp3', 'geluid/poep_fx_5.mp3', 'geluid/poep_fx_6.mp3', 'geluid/poep_fx_7.mp3', 'geluid/poep_fx_11.mp3'];
+
+// Titels van de bruine regen, elke keer een willekeurige (nooit twee keer dezelfde achter elkaar)
+const RAIN = [
+  'Potdulle, heeln Parkside onderbokse vol',
+  'Entschuldigung das ich ein Scheiß gemacht habe',
+  "Noe he'j 't schoap an 't drieten",
+  "A'j knien'n hebt, he'j ok köttel",
+  "t Koomp wa, zea 'n boer, en zat dree daag'n op 'n pot.",
+  "Alle proemn in 'n drek",
+  "Achteraf kiek ie 'n koe in 't gat",
+  'Stront aan de knikker',
+  "Menne menne, d'r is niks e kom'n."
+];
+const MOL = 'De mol wil wel weten wie dat was!';
+
+// Anderen. nep: 'goed' = mooie toon, 'mis' = gepruttel (alleen zolang er geen geluidsbestand is). regen: true = meteen bruine regen met de tekst als titel
+const MENSEN = [
+  { naam: 'Elma',   geluid: 'geluid/elmo_song.mp3',     tekst: 'Lalalala', nep: 'goed' },
+  { naam: 'Tessa',  geluid: 'geluid/autism_song.mp3',   tekst: '', nep: 'goed' },
+  { naam: 'Mirjam', geluid: 'geluid/mirjam.mp3',        tekst: '', nep: 'goed' },
+  { naam: 'Iris',   geluid: 'geluid/blaas_fail_2.mp3',  tekst: 'Je hebt een allergische reactie (de happe was van berkenhout)', nep: 'mis' },
+  { naam: 'Julian', geluid: 'geluid/poep_fx_2.mp3',     tekst: 'Je hebt in je broek gepoept.', nep: 'mis', regen: true },
+  { naam: 'Han',    geluid: 'geluid/wormen.mp3',        tekst: 'Ik hoor geen midwinterhoorn, wel wormen.', nep: 'mis' },
+  { naam: 'Kerel',  geluid: 'geluid/blaas_fail_1.mp3',  tekst: 'Gaddarre, de hele happe vol met chips en cola.', nep: 'mis' },
+  { naam: 'Arnoud', geluid: ['geluid/midwinterhoorn_success.mp3', 'geluid/taptoe.mp3'], tekst: 'Het is gewoon lipspanning', nep: 'goed' },
+  { naam: 'Gait',   geluid: 'geluid/gait.mp3',          tekst: '', nep: 'goed' }
+];
+// =====================================================
+
+const S = { k: 0, c: 0, p: 0 };
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+let mode = 'idle', total = 0, left = 0, endAt = 0, sessStart = 0, ac = null, neeT = null, popT = null, speelt = null;
+let vorigeRegen = -1, poging = 0, failI = 0, eggI = 0, rainI = 0, succesI = 0, losseRegen = false;
+let sesPog = 0, sesToon = 0, laatsteToon = 0, toonBij = rnd(5, 8), eggBij = rnd(9, 13);
+
+// ---------- tijd ----------
+// 0 koffie, 0 peuk: ~4 uur. 1 koffie: ~30 min. 1 peuk: ~20 min. 1 + 1: ~1 minuut. 3 + 1: ~25 s. 5 + 2: ~3 s. Alles vol: milliseconden.
+function basis(k, c, p) {
+  let E = 2.08 * k + 2.48 * p + .92 * k * p + .15 * (c - k);
+  if (E > 5.48) E = 5.48 + (E - 5.48) * .15;
+  return 14400 * Math.exp(-E);
+}
+const calc = () => basis(S.k, S.c, S.p) * (.85 + Math.random() * .3);
+const nl = (x, d) => x.toFixed(d).replace('.', ',');
+const sig = v => v >= 100 ? nl(v, 0) : v >= 10 ? nl(v, 1) : nl(v, 2);
+function fmt(s) {
+  if (s <= 0) return '0 s';
+  if (s >= 3600) return Math.floor(s / 3600) + 'u ' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + 'm';
+  if (s >= 60) { const t = Math.ceil(s); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
+  if (s >= 1) return sig(s) + ' s';
+  for (const [f, u] of [[1e3, 'ms'], [1e6, 'µs'], [1e9, 'ns'], [1e12, 'ps']]) if (s * f >= 1) return sig(s * f) + ' ' + u;
+  return sig(s * 1e15) + ' fs';
+}
+function verw(s) {
+  if (s > 7200) return 'Rustig. Tijd zat om de hoorn te pakken.';
+  if (s > 1200) return 'Lichte rommeling. Prima tijd om te poesn.';
+  if (s > 180) return 'Het begint te borrelen. Poes snel.';
+  if (s > 45) return 'Code bruin. Eén poging, hooguit.';
+  if (s >= 1) return 'Vergeet de hoorn. Lopen.';
+  return 'Eigenlijk is het al gebeurd.';
+}
+function show(s) {
+  const t = fmt(s), krap = s <= 45;
+  $('tijd').textContent = t; $('tijd').classList.toggle('krap', krap);
+  $('s-tijd').textContent = t; $('s-tijd').classList.toggle('krap', krap);
+  $('verw').textContent = verw(s);
+}
+function render() {
+  $('k').textContent = S.k; $('c').textContent = S.c; $('p').textContent = S.p;
+  if (mode === 'idle') { total = calc(); show(total); }
+}
+function meter() {
+  $('pog').textContent = sesPog + (sesPog === 1 ? ' poging' : ' pogingen');
+  $('vul').style.width = Math.min(100, (poging - laatsteToon) / (toonBij - laatsteToon) * 100) + '%';
+}
+
+// ---------- geluid ----------
+function ctx() {
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (ac && ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function noise(c, dur) {
+  const b = c.createBuffer(1, c.sampleRate * dur, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const n = c.createBufferSource(); n.buffer = b; return n;
+}
+function env(g, t, peak, a, d) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.001, t + d); }
+function lucht(c, t, fr, q, peak, dur) {
+  const n = noise(c, dur + .1), f = c.createBiquadFilter(), g = c.createGain();
+  f.type = 'bandpass'; f.frequency.value = fr; f.Q.value = q; env(g, t, peak, .06, dur);
+  n.connect(f).connect(g).connect(c.destination); n.start(t);
+}
+function brom(c, t, type, fr, lfoF, lfoD, peak, dur, slide) {
+  const o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(fr, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+  l.frequency.value = lfoF; lg.gain.value = lfoD; l.connect(lg).connect(o.frequency);
+  env(g, t, peak, .05, dur); o.connect(g).connect(c.destination);
+  o.start(t); l.start(t); o.stop(t + dur + .05); l.stop(t + dur + .05);
+}
+const NEP_MIS = [
+  c => { const t = c.currentTime; lucht(c, t, 500, 1.5, .5, 1.1); brom(c, t + .15, 'sawtooth', 70, 23, 25, .12, .7); },
+  c => { const t = c.currentTime; lucht(c, t, 1800, 2, .25, .6); brom(c, t + .05, 'sine', 950, 9, 60, .15, .45, 520); },
+  c => { const t = c.currentTime; brom(c, t, 'sawtooth', 55, 31, 30, .2, .65); lucht(c, t, 300, 1, .3, .6); },
+  c => { const t = c.currentTime; lucht(c, t, 2400, .8, .35, 1.7); }
+];
+function nepMis(i) { const c = ctx(); if (c) NEP_MIS[i % NEP_MIS.length](c); }
+function nepGoed() {
+  const c = ctx(); if (!c) return; const t = c.currentTime;
+  [[174.6, 0, 1.1], [261.6, 1.0, 1.6]].forEach(([fr, s, d]) => {
+    const o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), v = c.createOscillator(), vg = c.createGain();
+    o.type = 'sawtooth'; o.frequency.value = fr; f.type = 'lowpass'; f.frequency.value = 900;
+    v.frequency.value = 5; vg.gain.value = 2; v.connect(vg).connect(o.frequency);
+    g.gain.setValueAtTime(0, t + s); g.gain.linearRampToValueAtTime(.22, t + s + .12); g.gain.setValueAtTime(.22, t + s + d - .3); g.gain.linearRampToValueAtTime(0, t + s + d);
+    o.connect(f).connect(g).connect(c.destination); o.start(t + s); v.start(t + s); o.stop(t + s + d); v.stop(t + s + d);
+  });
+}
+function nepBoom() {
+  const c = ctx(); if (!c) return; const t = c.currentTime;
+  const n = noise(c, 3), f = c.createBiquadFilter(), g = c.createGain();
+  f.type = 'lowpass'; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(80, t + 2.5);
+  g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.001, t + 2.8);
+  n.connect(f).connect(g).connect(c.destination); n.start(t);
+  brom(c, t, 'sine', 160, 0, 0, .4, 1.8, 35);
+}
+function stil() { if (speelt) { speelt.pause(); speelt = null; } }
+// Speelt een bestand; lukt dat niet, dan het nepgeluid. klaar('bestand' | 'nep') als het voorbij is.
+function play(src, nep, klaar) {
+  stil();
+  if (Array.isArray(src)) src = src.length ? pick(src) : '';
+  if (!src) { nep(); klaar && klaar('nep'); return; }
+  const a = new Audio(src); speelt = a; let mis = false;
+  const fb = () => { if (mis) return; mis = true; if (speelt === a) speelt = null; nep(); klaar && klaar('nep'); };
+  a.addEventListener('error', fb, { once: true });
+  a.addEventListener('ended', () => { if (speelt === a) speelt = null; klaar && klaar('bestand'); });
+  a.play().catch(fb);
+}
+function anim(el) { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
+
+// ---------- schermvullende animatie ----------
+function popup(o) {
+  const el = $('pop');
+  clearTimeout(popT); el.classList.remove('weg');
+  el.hidden = true; void el.offsetWidth; el.hidden = false;
+  el.classList.toggle('feest', !!o.feest);
+  $('pop-tx').textContent = o.tekst || ''; $('pop-tx').hidden = !o.tekst;
+  $('pop-wie').textContent = o.wie || ''; $('pop-wie').hidden = !o.wie;
+  $('pop-hoofd').hidden = o.vis !== 'hoofd'; $('pop-hoorn').hidden = o.vis !== 'hoorn';
+  const vis = $(o.vis === 'hoofd' ? 'pop-hoofd' : 'pop-hoorn');
+  el.querySelectorAll('.go').forEach(x => x.classList.remove('go'));
+  anim(vis.querySelector(o.fx === 'puff' ? '.puff' : o.vis === 'hoofd' ? '.golf' : '.waves'));
+  const kop = $('pop-hoofd').querySelector('img');
+  kop.classList.toggle('loop', o.vis === 'hoofd');
+  const t0 = performance.now(), min = o.tekst ? 2000 : 1400;
+  let dicht = false;
+  const sluit = () => {
+    if (dicht) return; dicht = true; clearTimeout(popT); stil();
+    el.classList.add('weg');
+    setTimeout(() => { el.hidden = true; el.classList.remove('weg'); el.querySelectorAll('.go').forEach(x => x.classList.remove('go')); if (o.done) o.done(); }, 300);
+  };
+  el.onclick = sluit;
+  play(o.src, o.nep, soort => {
+    kop.classList.remove('loop');
+    if (dicht) return;
+    const rest = soort === 'bestand' ? Math.max(300, min - (performance.now() - t0)) : (o.nepDuur || min);
+    popT = setTimeout(sluit, rest);
+  });
+}
+
+// ---------- sessie ----------
+function go(n) {
+  document.querySelectorAll('.scherm').forEach(x => x.hidden = x.dataset.stap != n);
+  voortgang(n);
+  scrollTo(0, 0);
+  const h = document.querySelector('.scherm[data-stap="' + n + '"] h2'); if (h) h.focus({ preventScroll: true });
+}
+function voortgang(n) {
+  document.querySelectorAll('#voortgang li').forEach((li, i) => {
+    li.classList.toggle('klaar', i + 1 < n); li.classList.toggle('nu', i + 1 === n);
+    if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+  });
+}
+function loop() {
+  if (mode !== 'run') return;
+  left = (endAt - performance.now()) / 1000;
+  if (left <= 0) { show(0); boom(); return; }
+  show(left); requestAnimationFrame(loop);
+}
+function startSessie(scroll) {
+  if (mode !== 'idle') return;
+  ctx();
+  sesPog = 0; sesToon = 0; meter();
+  sessStart = performance.now(); endAt = sessStart + total * 1000; mode = 'run';
+  loop();
+  go(2);
+}
+function kanNiet() {
+  if (mode !== 'run' && mode !== 'idle') return;
+  ctx();
+  if (mode === 'idle') { sessStart = performance.now(); sesPog = 0; sesToon = 0; }
+  const from = mode === 'run' ? left : total; mode = 'skip';
+  const t0 = performance.now(), dur = 900;
+  (function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    show(from * (1 - p));
+    if (p < 1) requestAnimationFrame(step); else boom();
+  })(t0);
+}
+
+// ---------- bruine regen ----------
+let raf = null;
+function boom(los) {
+  if (mode === 'rain') return;
+  let kop, src;
+  if (los) {
+    losseRegen = true; kop = los.tekst; src = los.geluid;
+  } else {
+    losseRegen = false; mode = 'rain';
+    voortgang(3);
+    let j; do { j = Math.floor(Math.random() * RAIN.length); } while (RAIN.length > 1 && j === vorigeRegen);
+    vorigeRegen = j; const i = rainI++; kop = RAIN[j];
+    src = REGEN_GELUID.length ? REGEN_GELUID[i % REGEN_GELUID.length] : '';
+  }
+  $('ramp-kop').textContent = kop;
+  $('mol').classList.remove('in');
+  $('ramp').hidden = false;
+  if (kop === MOL) setTimeout(() => $('mol').classList.add('in'), 500);
+  play(src, nepBoom);
+  const cv = $('regen'), g = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+  const W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const drops = Array.from({ length: Math.round(W / 4) }, () => ({ x: Math.random() * W, y: -Math.random() * H, v: 6 + Math.random() * 10, l: 10 + Math.random() * 22, w: 2 + Math.random() * 4, c: pick(['#5a3414', '#6e4019', '#4a2a10', '#7a4a1e']), e: Math.random() < .04 }));
+  const t0 = performance.now();
+  cancelAnimationFrame(raf);
+  (function frame(now) {
+    const t = (now - t0) / 1000;
+    g.clearRect(0, 0, W, H);
+    for (const d of drops) {
+      d.y += d.v; if (d.y > H) { d.y = -d.l; d.x = Math.random() * W; }
+      if (d.e) { g.font = '26px serif'; g.fillText('💩', d.x, d.y); continue; }
+      g.fillStyle = d.c; g.beginPath(); g.ellipse(d.x, d.y, d.w, d.l / 2, 0, 0, Math.PI * 2); g.fill();
+    }
+    const lvl = H - Math.min(H * .5, (reduce ? 99 : t / 4) * H * .5);
+    g.fillStyle = '#5a3414'; g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 10) g.lineTo(x, lvl + Math.sin(x / 40 + t * 3) * 8 + Math.sin(x / 17 - t * 5) * 4);
+    g.lineTo(W, H); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.12)';
+    for (let i = 0; i < 6; i++) { g.beginPath(); g.arc((i * 97 + t * 30) % W, lvl + 30 + (i % 3) * 40, 6 + i % 3 * 3, 0, Math.PI * 2); g.fill(); }
+    if (!reduce) raf = requestAnimationFrame(frame);
+  })(t0);
+}
+function opruimen() {
+  cancelAnimationFrame(raf); stil(); $('ramp').hidden = true;
+  if (losseRegen) { losseRegen = false; return; }
+  mode = 'idle'; render();
+  go(1);
+}
+
+// ---------- blazen ----------
+function blaas() {
+  ctx();
+  if (mode === 'idle') startSessie(false);
+  if (mode !== 'run') return;
+  poging++; sesPog++;
+  if (poging >= toonBij) {
+    laatsteToon = poging; sesToon++; toonBij = poging + rnd(4, 7);
+    if (eggBij <= poging) eggBij = poging + rnd(2, 4);
+    $('vul').style.width = '100%';
+    $('pog').textContent = sesPog + (sesPog === 1 ? ' poging' : ' pogingen');
+    popup({ tekst: SUCCES.teksten[succesI++ % SUCCES.teksten.length], vis: 'hoofd', fx: 'golf', feest: true, src: SUCCES.geluid, nep: nepGoed, nepDuur: 2800, done: meter });
+    return;
+  }
+  meter();
+  if (poging >= eggBij) {
+    eggBij = poging + rnd(8, 13);
+    const e = EGG[eggI++ % EGG.length];
+    popup({ tekst: e.tekst, vis: 'hoofd', fx: 'puff', src: e.geluid, nep: () => nepMis(0), done: () => { if (mode === 'run') boom(); } });
+    return;
+  }
+  const i = failI++, p = POGINGEN[i % POGINGEN.length];
+  popup({ tekst: p.tekst, vis: 'hoofd', fx: 'puff', src: p.geluid, nep: () => nepMis(i) });
+}
+function openSheet() { $('sheet').hidden = false; }
+function sluitSheet() { $('sheet').hidden = true; }
+function ander(m) {
+  ctx(); sluitSheet();
+  if (m.regen) { boom(m); return; }
+  const mis = m.nep === 'mis';
+  popup({ wie: m.naam, tekst: m.tekst, vis: 'hoorn', fx: mis ? 'puff' : 'waves', src: m.geluid, nep: mis ? () => nepMis(2) : nepGoed, nepDuur: mis ? 1600 : 2700 });
+}
+
+// ---------- events ----------
+$('namen').innerHTML = MENSEN.map((m, i) => '<button type="button" data-i="' + i + '">' + m.naam + '</button>').join('');
+$('namen').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ander(MENSEN[+b.dataset.i]); });
+$('eigen').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('naam').value.trim(); if (!n) { $('naam').focus(); return; }
+  const m = MENSEN.find(x => x.naam.toLowerCase() === n.toLowerCase());
+  ander(m || { naam: n, geluid: '', tekst: '', nep: Math.random() < .75 ? 'goed' : 'mis' });
+  $('naam').value = '';
+});
+$('ander').addEventListener('click', openSheet);
+$('sluit').addEventListener('click', sluitSheet);
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) sluitSheet(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) sluitSheet(); });
+document.querySelectorAll('.step button').forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.f, d = +b.dataset.d;
+  if (f === 'c' && S.c + d < S.k) {
+    $('nee').hidden = false; const r = $('r-c'); r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake');
+    clearTimeout(neeT); neeT = setTimeout(() => $('nee').hidden = true, 2200); return;
+  }
+  if (mode !== 'idle') return;
+  S[f] = Math.max(0, Math.min({ k: 9, c: 15, p: 5 }[f], S[f] + d));
+  if (S.c < S.k) S.c = S.k;
+  render();
+}));
+$('start').addEventListener('click', () => startSessie(true));
+$('kan').addEventListener('click', kanNiet);
+$('weg').addEventListener('click', opruimen);
+$('blaas').addEventListener('click', blaas);
+
+window.claude?.hot?.snapshot(() => ({ k: S.k, c: S.c, p: S.p }));
+const boot = d => { Object.assign(S, d || {}); if (S.c < S.k) S.c = S.k; render(); meter(); go(1); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
