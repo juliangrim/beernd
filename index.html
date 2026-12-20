@@ -20,7 +20,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .wrap{max-width:560px;margin:0 auto}
 
 .kop{display:flex;align-items:center;gap:14px}
-.kop h2:focus{outline:none}
+.kop h2:focus,.kop2:focus{outline:none}
+.kop2{font-size:clamp(30px,8vw,40px)}
 .kop i{display:grid;place-items:center;flex:none;width:clamp(52px,14vw,64px);height:clamp(52px,14vw,64px);border-radius:50%;font-style:normal;font-weight:900;font-size:clamp(28px,8vw,36px);background:var(--pine);color:#fff}
 #poesn .kop i{background:var(--zand);color:var(--wood)}
 #poepn .kop i{background:#e6d3bf;color:var(--poep)}
@@ -34,27 +35,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 
 <style>
-#voortgang{position:sticky;top:0;z-index:6;background:var(--pine);color:#fff;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-#voortgang ol{max-width:560px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
-#voortgang ol::before{content:"";position:absolute;left:16.6%;right:16.6%;top:15px;height:3px;background:rgba(255,255,255,.25)}
-#voortgang li{position:relative;display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:600;color:#a9c7bb}
-#voortgang li i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#28574a;color:#cfe3da;font-style:normal;font-weight:900;font-size:16px;transition:.25s}
-#voortgang li.klaar i{background:#cfe3da;color:var(--pine)}
-#voortgang li.nu{color:#fff}
-#voortgang li.nu i{background:#fff;color:var(--pine);transform:scale(1.15);box-shadow:0 0 0 4px rgba(255,255,255,.25)}
-.scherm{min-height:calc(100dvh - 66px);padding:28px 16px 48px;animation:in .35s ease-out}
+.scherm{min-height:100dvh;padding:28px 16px 48px;animation:in .35s ease-out}
 .scherm[hidden]{display:none}
 @keyframes in{from{opacity:0;transform:translateX(24px)}}
 .verder{width:100%;min-height:58px;font-size:19px;font-weight:800}
 .uitleg{margin:10px 0 0;font-size:14px;text-align:center;opacity:.75}
 </style>
-<nav id="voortgang" aria-label="Voortgang">
-  <ol>
-    <li><i>1</i>Peuk rookn</li>
-    <li><i>2</i>Poesn</li>
-    <li><i>3</i>Poepn</li>
-  </ol>
-</nav>
 
 <style>
 .hero{background:var(--pine);color:#fff;margin:-28px -16px 28px;padding:20px 16px 0}
@@ -93,8 +79,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
   </div>
   <div class="wrap">
-    <div class="kop"><i aria-hidden="true">1</i><h2 tabindex="-1"><span class="sr">Stap 1: </span>Peuk rookn</h2></div>
-    <p class="intro">Vul in wat je het afgelopen uur hebt gehad. Dan zie je hoeveel tijd je hebt om te oefenen voordat je moet poepen.</p>
+    <p class="intro" style="margin-top:0">Vul in wat je het afgelopen uur hebt gehad. Dan zie je hoeveel tijd je hebt om te oefenen voordat je moet poepen.</p>
     <div class="inv" aria-label="Invoer">
       <div class="row">
         <div><b>Bakn koffie</b></div>
@@ -127,6 +112,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 #s-tijd{font-size:clamp(26px,8vw,34px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
 #s-tijd.krap{color:#ffb3b9}
 #kan{flex:none;background:var(--red);color:#fff}
+.tl{display:flex;align-items:center;gap:10px}
+#pauze{flex:none;display:grid;place-items:center;width:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff}
+#pauze svg{width:18px;height:18px;fill:currentColor}
+.klok.stil #s-tijd{opacity:.55}
 #poesn .kop i{background:var(--zand);color:var(--wood)}
 #blaas{display:grid;grid-template-columns:clamp(96px,28vw,130px) minmax(0,1fr);align-items:end;gap:14px;width:100%;padding:14px 18px 0;background:var(--zand);color:var(--wood);text-align:left;border-radius:22px;overflow:hidden}
 #blaas img{display:block;width:100%;height:auto}
@@ -141,11 +130,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <section class="scherm" data-stap="2" id="poesn" hidden>
   <div class="wrap">
     <div class="klok" aria-live="off">
-      <div><small>Oefentijd over</small><div id="s-tijd">0:00</div></div>
+      <div class="tl"><button id="pauze" aria-label="Pauze"></button><div><small id="s-lbl">Oefentijd over</small><div id="s-tijd">0:00</div></div></div>
       <button id="kan">Ik hou het niet meer</button>
     </div>
-    <div class="kop"><i aria-hidden="true">2</i><h2 tabindex="-1"><span class="sr">Stap 2: </span>Poesn</h2></div>
-    <p class="intro">Druk op de knop om te blazen. Elke poging vult de doorzettingsmeter. Is hij vol, dan komt er een toon uit.</p>
+    <h2 class="kop2" tabindex="-1">Poesn</h2>
+    <p class="intro">Blaas. Elke 4e poging lukt het.</p>
     <button id="blaas"><img src="img/hoofd.webp" alt="" width="404" height="584"><span>Probeer te poesn</span></button>
     <div class="meter">
       <div class="lbl"><span>Doorzettingsmeter</span><span id="pog">0 pogingen</span></div>
@@ -271,10 +260,10 @@ const POGINGEN = [
   { geluid: 'geluid/blaas_fail_2.mp3', tekst: '' }
 ];
 
-// Doorzetten loont: de eerste toon komt na 5 tot 8 pogingen, daarna elke 4 tot 7. Teksten wisselen elkaar af.
+// Doorzetten loont: elke 4e poging komt er een toon uit. Teksten wisselen elkaar af.
 const SUCCES = { geluid: 'geluid/herman_finkers_liedje.mp3', teksten: ['Machtig mooi', 'Onmeunig mooi'] };
 
-// Easter eggs: na 9 tot 13 pogingen, daarna elke 8 tot 13. Daarna begint de bruine regen (einde sessie)
+// Easter eggs: na 9 tot 13 pogingen, daarna elke 8 tot 13. Bruine regen met de tekst als titel, de sessie loopt door
 const EGG = [
   { geluid: 'geluid/poep_fx_1.mp3', tekst: 'Geen toon. Wel in je broek gepoept.' },
   { geluid: 'geluid/poep_fx_1.mp3', tekst: 'Te veel kracht gezet.' }
@@ -317,16 +306,18 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 let mode = 'idle', total = 0, left = 0, endAt = 0, sessStart = 0, ac = null, neeT = null, popT = null, speelt = null;
 let vorigeRegen = -1, poging = 0, failI = 0, eggI = 0, rainI = 0, succesI = 0, losseRegen = false;
-let sesPog = 0, sesToon = 0, laatsteToon = 0, toonBij = rnd(5, 8), eggBij = rnd(9, 13);
+let sesPog = 0, sesToon = 0, laatsteToon = 0, toonBij = 4, eggBij = rnd(9, 13);
 
 // ---------- tijd ----------
-// 0 koffie, 0 peuk: ~4 uur. 1 koffie: ~30 min. 1 peuk: ~20 min. 1 + 1: ~1 minuut. 3 + 1: ~25 s. 5 + 2: ~3 s. Alles vol: milliseconden.
+// 0 koffie, 0 peuk: ~4 min. 1 koffie: ~2,5 min. 1 peuk: ~2 min. 1 + 1: ~1 minuut. 3 + 1: ~25 s. 5 + 2: ~3 s. Alles vol: milliseconden.
 function basis(k, c, p) {
   let E = 2.08 * k + 2.48 * p + .92 * k * p + .15 * (c - k);
   if (E > 5.48) E = 5.48 + (E - 5.48) * .15;
   return 14400 * Math.exp(-E);
 }
-const calc = () => basis(S.k, S.c, S.p) * (.85 + Math.random() * .3);
+// Alles boven 1 minuut wordt ingedikt tot hooguit ~4 minuten
+const kort = t => t > 60 ? 60 * Math.pow(t / 60, .253) : t;
+const calc = () => kort(basis(S.k, S.c, S.p)) * (.85 + Math.random() * .3);
 const nl = (x, d) => x.toFixed(d).replace('.', ',');
 const sig = v => v >= 100 ? nl(v, 0) : v >= 10 ? nl(v, 1) : nl(v, 2);
 function fmt(s) {
@@ -338,10 +329,10 @@ function fmt(s) {
   return sig(s * 1e15) + ' fs';
 }
 function verw(s) {
-  if (s > 7200) return 'Rustig. Tijd zat om de hoorn te pakken.';
-  if (s > 1200) return 'Lichte rommeling. Prima tijd om te poesn.';
-  if (s > 180) return 'Het begint te borrelen. Poes snel.';
-  if (s > 45) return 'Code bruin. Eén poging, hooguit.';
+  if (s > 180) return 'Rustig. Tijd zat om de hoorn te pakken.';
+  if (s > 90) return 'Lichte rommeling. Prima tijd om te poesn.';
+  if (s > 45) return 'Het begint te borrelen. Poes snel.';
+  if (s > 10) return 'Code bruin. Eén poging, hooguit.';
   if (s >= 1) return 'Vergeet de hoorn. Lopen.';
   return 'Eigenlijk is het al gebeurd.';
 }
@@ -456,15 +447,8 @@ function popup(o) {
 // ---------- sessie ----------
 function go(n) {
   document.querySelectorAll('.scherm').forEach(x => x.hidden = x.dataset.stap != n);
-  voortgang(n);
   scrollTo(0, 0);
   const h = document.querySelector('.scherm[data-stap="' + n + '"] h2'); if (h) h.focus({ preventScroll: true });
-}
-function voortgang(n) {
-  document.querySelectorAll('#voortgang li').forEach((li, i) => {
-    li.classList.toggle('klaar', i + 1 < n); li.classList.toggle('nu', i + 1 === n);
-    if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-  });
 }
 function loop() {
   if (mode !== 'run') return;
@@ -477,14 +461,26 @@ function startSessie(scroll) {
   ctx();
   sesPog = 0; sesToon = 0; meter();
   sessStart = performance.now(); endAt = sessStart + total * 1000; mode = 'run';
-  loop();
+  pauzeKnop(false); loop();
   go(2);
 }
+const IC_PAUZE = '<svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4.5" height="14" rx="1"/><rect x="10.5" y="2" width="4.5" height="14" rx="1"/></svg>';
+const IC_VERDER = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L5.5 1.6A1 1 0 0 0 4 2.5z"/></svg>';
+function pauzeKnop(stil) {
+  $('pauze').innerHTML = stil ? IC_VERDER : IC_PAUZE;
+  $('pauze').setAttribute('aria-label', stil ? 'Verder' : 'Pauze');
+  $('s-lbl').textContent = stil ? 'Pauze' : 'Oefentijd over';
+  document.querySelector('.klok').classList.toggle('stil', stil);
+}
+function pauze() {
+  if (mode === 'run') { left = (endAt - performance.now()) / 1000; mode = 'pause'; pauzeKnop(true); }
+  else if (mode === 'pause') { endAt = performance.now() + left * 1000; mode = 'run'; pauzeKnop(false); loop(); }
+}
 function kanNiet() {
-  if (mode !== 'run' && mode !== 'idle') return;
+  if (mode !== 'run' && mode !== 'idle' && mode !== 'pause') return;
   ctx();
   if (mode === 'idle') { sessStart = performance.now(); sesPog = 0; sesToon = 0; }
-  const from = mode === 'run' ? left : total; mode = 'skip';
+  const from = mode === 'idle' ? total : left; mode = 'skip'; pauzeKnop(false);
   const t0 = performance.now(), dur = 900;
   (function step(now) {
     const p = Math.min(1, (now - t0) / dur);
@@ -502,7 +498,6 @@ function boom(los) {
     losseRegen = true; kop = los.tekst; src = los.geluid;
   } else {
     losseRegen = false; mode = 'rain';
-    voortgang(3);
     let j; do { j = Math.floor(Math.random() * RAIN.length); } while (RAIN.length > 1 && j === vorigeRegen);
     vorigeRegen = j; const i = rainI++; kop = RAIN[j];
     src = REGEN_GELUID.length ? REGEN_GELUID[i % REGEN_GELUID.length] : '';
@@ -547,10 +542,10 @@ function opruimen() {
 function blaas() {
   ctx();
   if (mode === 'idle') startSessie(false);
-  if (mode !== 'run') return;
+  if (mode !== 'run' && mode !== 'pause') return;
   poging++; sesPog++;
   if (poging >= toonBij) {
-    laatsteToon = poging; sesToon++; toonBij = poging + rnd(4, 7);
+    laatsteToon = poging; sesToon++; toonBij = poging + 4;
     if (eggBij <= poging) eggBij = poging + rnd(2, 4);
     $('vul').style.width = '100%';
     $('pog').textContent = sesPog + (sesPog === 1 ? ' poging' : ' pogingen');
@@ -561,7 +556,7 @@ function blaas() {
   if (poging >= eggBij) {
     eggBij = poging + rnd(8, 13);
     const e = EGG[eggI++ % EGG.length];
-    popup({ tekst: e.tekst, vis: 'hoofd', fx: 'puff', src: e.geluid, nep: () => nepMis(0), done: () => { if (mode === 'run') boom(); } });
+    boom({ tekst: e.tekst, geluid: e.geluid });
     return;
   }
   const i = failI++, p = POGINGEN[i % POGINGEN.length];
@@ -603,6 +598,8 @@ document.querySelectorAll('.step button').forEach(b => b.addEventListener('click
 }));
 $('start').addEventListener('click', () => startSessie(true));
 $('kan').addEventListener('click', kanNiet);
+$('pauze').addEventListener('click', pauze);
+pauzeKnop(false);
 $('weg').addEventListener('click', opruimen);
 $('blaas').addEventListener('click', blaas);
 
